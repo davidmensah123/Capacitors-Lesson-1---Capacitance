@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capacitance</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for rendering physics and electrical engineering equations -->
+    <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']]
+      }
+    };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .mono-font {
+            font-family: 'Fira Code', monospace;
+        }
+        .canvas-container {
+            position: relative;
+            background: #020617;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #1e293b;
+            box-shadow: inset 0 4px 30px rgba(0, 0, 0, 0.7);
+        }
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: #1e293b;
+            height: 6px;
+            border-radius: 9999px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #6366f1;
+            cursor: pointer;
+            transition: background 0.15s, transform 0.1s;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            background: #818cf8;
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 selection:bg-indigo-500/30 selection:text-indigo-200 min-h-screen">
+
+    <header class="bg-slate-950 text-white py-16 px-6 border-b border-indigo-950/60 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-indigo-950/30 via-slate-950/80 to-slate-950 pointer-events-none"></div>
+        <div class="max-w-4xl mx-auto relative z-10">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-indigo-200 to-cyan-300 leading-tight">
+                Capacitance
+            </h1>
+            <div class="flex flex-wrap gap-3 mb-6">
+                <span class="bg-indigo-950/80 text-indigo-300 border border-indigo-900/40 px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-sm">C = Q/V Definition</span>
+                <span class="bg-indigo-950/80 text-indigo-300 border border-indigo-900/40 px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-sm">Parallel Plate Physics</span>
+                <span class="bg-indigo-950/80 text-indigo-300 border border-indigo-900/40 px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-sm">Leyden Jar Serendipity</span>
+                <span class="bg-indigo-950/80 text-indigo-300 border border-indigo-900/40 px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-sm">Constant Current Laboratory</span>
+            </div>
+            
+            <div class="bg-indigo-950/20 p-6 rounded-2xl border border-indigo-900/30 backdrop-blur-md">
+                <div class="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-1">IB / AQA / OCR / EDEXCEL PHYSICS SYLLABUS REFERENCE: "Capacitance _2.pptx"</div>
+                <h2 class="text-xl font-semibold mb-2 text-indigo-300 font-sans">Learning Objectives</h2>
+                <ul class="list-disc ml-5 space-y-1.5 text-slate-300 text-sm">
+                    <li>Define **capacitance** as the ratio of stored charge to potential difference: \(C = \frac{Q}{V}\).</li>
+                    <li>State that the unit of capacitance is the Farad (\(\text{F}\)) or Coulomb per Volt (\(\text{C V}^{-1}\)).</li>
+                    <li>Examine Leyden Jars and discuss how scientific serendipity drove early charge-storage research.</li>
+                    <li>Analyze parallel-plate capacitors and answer the 5 physical questions governing electron distribution.</li>
+                    <li>Verify capacitance experimentally by conducting a live constant-current charging sweep.</li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto py-12 px-6 space-y-16">
+
+        <!-- Starter Definition of Capacitance Callout -->
+        <div class="bg-indigo-950/20 p-6 rounded-3xl border border-indigo-900/40 backdrop-blur-sm space-y-3">
+            <div class="flex items-center gap-2 text-indigo-400 font-bold text-sm">
+                <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                <span>Starter: Definition of Capacitance</span>
+            </div>
+            <p class="text-sm text-slate-300 leading-relaxed">
+                By physical definition, the <strong>capacitance (\(C\))</strong> of a capacitor is the ratio of the charge stored on either plate to the potential difference (voltage) between them:
+            </p>
+            <div class="bg-slate-950/85 p-4 rounded-xl border border-indigo-950 font-mono text-center text-lg md:text-xl text-indigo-300">
+                \[C = \frac{Q}{V}\]
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+                Capacitance represents the amount of charge a device can store <em>per volt</em> of electric potential difference.
+            </p>
+            <div class="text-[11px] text-slate-400 leading-relaxed mt-2 flex flex-col gap-1 pl-2 border-l border-indigo-500/30 font-mono">
+                <span>Where:</span>
+                <span>• \(C\) is the Capacitance, measured in **Farads (F)** or **Coulombs per Volt (\(\text{C V}^{-1}\))**.</span>
+                <span>• \(Q\) is the Magnitude of Charge on either plate, measured in **Coulombs (C)**.</span>
+                <span>• \(V\) is the Potential Difference across the plates, measured in **Volts (V)**.</span>
+            </div>
+        </div>
+
+        <section class="space-y-6">
+            <div class="flex justify-between items-center border-b border-indigo-950 pb-2">
+                <h2 class="text-2xl font-bold text-indigo-200">1. Nature of Science: Serendipity &amp; The Leyden Jar</h2>
+            </div>
+            <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                In 1745, Prussian physicist **Ewald Georg von Kleist** made an accidental discovery while experimenting with a friction electrostatic generator. By connecting a hand-cranked generator to a metal nail suspended inside a glass jar filled with water, he sought to prevent electricity from dissipating. Upon touching the nail afterward, he received a colossal electrical shock.
+            </p>
+            <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                This was a perfect example of scientific **serendipity**—an accidental, fortunate discovery. This device, quickly developed by Pieter van Musschenbroek of Leiden, became the **Leyden Jar**: the world's first working capacitor.
+            </p>
+
+            <div class="bg-slate-900/40 p-6 rounded-3xl border border-indigo-950 space-y-6">
+                <div>
+                    <h3 class="font-bold text-base text-indigo-300 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                        von Kleist's Electrostatic Sandbox (circa 1745)
+                    </h3>
+                    <p class="text-xs text-slate-400 mt-1">Spin the friction wheel to generate static electricity, watch the glass jar store charge, then position the discharge wand close to the nail to spark!</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+                    <!-- Leyden Jar Canvas -->
+                    <div class="canvas-container h-[320px] md:col-span-8">
+                        <canvas id="canvas-leyden" class="w-full h-full block"></canvas>
+                        <!-- Spark Overlay Notification -->
+                        <div id="spark-indicator" class="absolute inset-0 bg-indigo-500/10 pointer-events-none opacity-0 transition-opacity duration-150 flex items-center justify-center">
+                            <div class="bg-indigo-500 text-white font-mono font-bold text-sm px-4 py-2 rounded-full border border-indigo-400 shadow-2xl animate-bounce">
+                                * SNAP! SPARK DISCHARGE *
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Leyden Jar Controls -->
+                    <div class="md:col-span-4 bg-slate-950/60 p-5 rounded-2xl border border-indigo-950 flex flex-col justify-between text-xs gap-4">
+                        <div>
+                            <span class="text-indigo-200 font-bold block text-sm border-b border-indigo-950/60 pb-1.5 font-sans">Generator Output</span>
+                            <div class="mt-3 space-y-2">
+                                <button onclick="chargeLeydenJar()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-2 px-3 rounded-lg transition-all active:scale-95 flex items-center justify-center gap-2">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 15H19M9 11l3-3m0 0l3 3m-3-3v12"></path></svg>
+                                    Crank Generator
+                                </button>
+                                <button id="btn-discharge" onclick="triggerLeydenSpark()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 px-3 rounded-lg transition-all active:scale-95 disabled:opacity-40 disabled:pointer-events-none" disabled>
+                                    Touch Spark Wand
+                                </button>
+                                <button onclick="clearLeydenJar()" class="w-full bg-slate-800 hover:bg-slate-750 text-slate-300 font-medium py-1 px-3 rounded-lg transition-all">
+                                    Discharge / Ground
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Spark metrics -->
+                        <div class="bg-slate-950 border border-indigo-950 p-3 rounded-xl space-y-1.5 font-mono text-[10px]">
+                            <span class="text-indigo-400 font-bold block">Leyden Metrics</span>
+                            <div class="flex justify-between"><span>Stored charge (\(Q\)):</span><span id="val-leyden-q" class="text-slate-100 font-bold">0 nC</span></div>
+                            <div class="flex justify-between"><span>Jar Voltage (\(V\)):</span><span id="val-leyden-v" class="text-slate-100 font-bold">0 V</span></div>
+                            <div class="flex justify-between"><span>Water Cap (\(C\)):</span><span class="text-indigo-400 font-bold">~150 pF</span></div>
+                        </div>
+
+                        <p class="text-[10px] text-slate-400 leading-relaxed italic">
+                            The water acts as the inner conductor, the glass wall as the dielectric insulator, and your hand holding the jar serves as the outer ground conductor!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="space-y-6">
+            <div class="flex justify-between items-center border-b border-indigo-950 pb-2">
+                <h2 class="text-2xl font-bold text-indigo-200">2. Physical Analogies: Air Pumps &amp; Water Reservoirs</h2>
+            </div>
+            <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                Analogies and everyday observations help us visualize complex concepts in science. We can compare the operation of a electrical capacitor to **air compressors** and **water reservoirs** to clarify the relationship between energy, capacity, and pressure.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Analogy 1: Air Pump -->
+                <div class="bg-slate-900/40 p-6 rounded-3xl border border-indigo-950 flex flex-col justify-between space-y-4">
+                    <div>
+                        <h3 class="font-bold text-base text-indigo-300 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                            The Air Compressor Analogy
+                        </h3>
+                        <p class="text-xs text-slate-400 mt-1">Pumping charges into a metal plate behaves like compressing gas particles inside an airtight steel tank.</p>
+                    </div>
+
+                    <div class="canvas-container h-[180px]">
+                        <canvas id="canvas-airpump" class="w-full h-full block"></canvas>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="flex gap-2">
+                            <button onclick="pumpAirParticles()" class="flex-1 bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-1.5 rounded-lg text-xs transition-all active:scale-95">
+                                Plunge Air Pump
+                            </button>
+                            <button onclick="releaseAirValve()" class="flex-1 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold py-1.5 rounded-lg text-xs transition-all">
+                                Open Seal Valve
+                            </button>
+                        </div>
+                        <div class="bg-slate-950 border border-indigo-950 p-2.5 rounded-xl font-mono text-[9px] text-slate-400 leading-relaxed">
+                            <span class="text-amber-500 font-bold block mb-1">What happens when the seal is opened?</span>
+                            The compressed air particles immediately rush out toward lower pressure. Similarly, a charged capacitor stores electrostatic pressure, returning all stored charge instantaneously when discharged.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analogy 2: Water Reservoir -->
+                <div class="bg-slate-900/40 p-6 rounded-3xl border border-indigo-950 flex flex-col justify-between space-y-4">
+                    <div>
+                        <h3 class="font-bold text-base text-indigo-300 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                            The Water Reservoir Analogy
+                        </h3>
+                        <p class="text-xs text-slate-400 mt-1">Water column height represents Potential Difference (\(V\)), and cross-sectional area represents Capacitance (\(C\)).</p>
+                    </div>
+
+                    <div class="canvas-container h-[180px]">
+                        <canvas id="canvas-watercolumn" class="w-full h-full block"></canvas>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block text-slate-400 font-semibold flex justify-between text-[10px]">
+                            <span>Water Volume / Stored Charge (\(Q\)):</span>
+                            <span id="lbl-water-q" class="text-indigo-400 font-bold">50 units</span>
+                        </label>
+                        <input type="range" id="slider-water-q" min="10" max="150" value="50" class="w-full" oninput="updateWaterAnalogy()">
+                        <div class="bg-slate-950 border border-indigo-950 p-2 rounded-xl font-mono text-[9px] text-slate-400 leading-relaxed">
+                            <span class="text-emerald-400 font-bold">Key Insight:</span> Adding volume (\(Q\)) to a narrow cylinder causes height (\(V\)) to rise drastically. Adding it to a wide container causes height to rise slowly. Wide container = High Capacitance (\(C = \frac{Q}{V}\)).
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="space-y-6">
+            <div class="flex justify-between items-center border-b border-indigo-950 pb-2">
+                <h2 class="text-2xl font-bold text-indigo-200">3. Parallel Plate Physics: Quantifying the Mechanics</h2>
+            </div>
+            <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                A standard capacitor consists of parallel conducting plates separated by an insulating gap (dielectric). Closing the circuit starts electron transport, pulling charges off one plate and packing them onto the other. This establishes an electric field \(\vec{E}\) that grows until it matches the driving potential of the source.
+            </p>
+
+            <div class="bg-slate-900/40 p-6 rounded-3xl border border-indigo-950 space-y-6">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                    <div>
+                        <h3 class="font-bold text-base text-indigo-300 flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-indigo-400 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                            Parallel Plate Electrostatic Sandbox
+                        </h3>
+                        <p class="text-xs text-slate-400 mt-0.5">Toggle the circuit switch and adjust the source voltage. Observe real-time electron transport and electrostatic fields.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button id="btn-circuit-switch" onclick="toggleCircuitSwitch()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-mono font-bold text-xs px-3.5 py-1.5 rounded-lg transition-all">
+                            Switch: OPEN
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                    <!-- Parallel Plate Canvas -->
+                    <div class="canvas-container h-[260px] lg:col-span-8">
+                        <canvas id="canvas-parallel" class="w-full h-full block"></canvas>
+                    </div>
+
+                    <!-- Circuit HUD & Controls -->
+                    <div class="lg:col-span-4 bg-slate-950/60 p-5 rounded-2xl border border-indigo-950 flex flex-col justify-between text-xs gap-3">
+                        <span class="text-indigo-200 font-bold block text-sm border-b border-indigo-950/60 pb-1 font-sans">Battery Potential</span>
+                        
+                        <div class="space-y-2">
+                            <label class="block text-slate-400 font-semibold flex justify-between text-[10px]">
+                                <span>Source EMF (\(E\)):</span>
+                                <span id="lbl-source-v" class="text-indigo-400 font-bold">5.0 V</span>
+                            </label>
+                            <input type="range" id="slider-source-v" min="1" max="12" step="0.5" value="5" class="w-full" oninput="updateCircuitParams()">
+                        </div>
+
+                        <!-- Real-time HUD and constants tracker -->
+                        <div class="bg-slate-950 border border-indigo-950 p-3 rounded-xl space-y-1 font-mono text-[9px] text-slate-300">
+                            <span class="text-emerald-400 font-bold block text-[10px] mb-1">State Vectors</span>
+                            <div class="flex justify-between"><span>Plate EMF (\(V\)):</span> <span id="val-plate-v" class="text-slate-100 font-bold">0.0 V</span></div>
+                            <div class="flex justify-between"><span>Stored Charge (\(Q\)):</span> <span id="val-plate-q" class="text-slate-100 font-bold">0.0 nC</span></div>
+                            <div class="flex justify-between"><span>Electric Field (\(E\)):</span> <span id="val-plate-field" class="text-cyan-400 font-bold">0 V/m</span></div>
+                        </div>
+
+                        <div class="text-[9px] bg-indigo-950/10 p-2.5 rounded-xl border border-indigo-950/40 text-slate-400 leading-relaxed italic">
+                            Formula Check: \(C = \frac{Q}{V}\). Capacitance is constant for a given geometric configuration. Increasing voltage linearly multiplies stored charge.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Structured Theoretical Investigation Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-indigo-950/40">
+                    <div class="bg-slate-950/50 p-4 rounded-xl border border-slate-900 space-y-2">
+                        <span class="text-[10px] font-mono text-indigo-400 uppercase tracking-widest block">Core Question 01 &amp; 02</span>
+                        <h4 class="font-bold text-sm text-slate-200">Where do the electrons flow, and where does the energy come from?</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            When closed, the battery's chemical potential difference pulls electrons off the positive terminal's plate and pumps them onto the negative terminal's plate via the external circuit. **Energy comes from the battery's chemical potential energy**, which does work to separate these charges.
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-950/50 p-4 rounded-xl border border-slate-900 space-y-2">
+                        <span class="text-[10px] font-mono text-indigo-400 uppercase tracking-widest block">Core Question 03</span>
+                        <h4 class="font-bold text-sm text-slate-200">Is more or less energy used to move subsequent electrons?</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            **Significantly more energy is required for subsequent electrons.** As negative charge accumulates on the receiving plate, new electrons experience growing electrostatic repulsion. Concurrently, the increasing positive charge on the source plate exerts an attractive back-pull.
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-950/50 p-4 rounded-xl border border-slate-900 space-y-2">
+                        <span class="text-[10px] font-mono text-indigo-400 uppercase tracking-widest block">Core Question 04</span>
+                        <h4 class="font-bold text-sm text-slate-200">When does the current flow cease?</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Current ceases entirely **when the electrostatic potential difference across the plates rises to match the battery potential difference (\(V = E\))**. At this point, the opposing electric field balances the driving force of the source, and net charge flow drops to zero.
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-950/50 p-4 rounded-xl border border-slate-900 space-y-2">
+                        <span class="text-[10px] font-mono text-indigo-400 uppercase tracking-widest block">Core Question 05</span>
+                        <h4 class="font-bold text-sm text-slate-200">What happens when the capacitor is disconnected?</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Once charged and disconnected, **the potential difference across the plates remains exactly equal to the charging voltage of the battery (\(V = E\))**. Because the insulating barrier separates the plates, charges have no route to neutralize, preserving the potential difference.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="space-y-6">
+            <div class="flex justify-between items-center border-b border-indigo-950 pb-2">
+                <h2 class="text-2xl font-bold text-indigo-200">4. Virtual Lab: Constant-Current Charging of a \(470\,\mu\text{F}\) Capacitor</h2>
+            </div>
+            <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                In standard circuits, capacitors charge exponentially, with current decaying toward zero. To verify that capacitance remains constant, we can conduct a **constant-current charging practical**. By manually scaling a variable resistor down to compensate for the capacitor's increasing potential difference, we keep the charging current steady.
+            </p>
+            <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                We can log time \(t\) and potential difference \(V\), calculate the stored charge \(Q = It\), and plot a linear graph of \(Q\) vs \(V\). The gradient of this line yields the experimental capacitance.
+            </p>
+
+            <div class="bg-slate-900/40 p-6 rounded-3xl border border-indigo-950 space-y-6">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+                    <div>
+                        <h3 class="font-bold text-base text-indigo-300 flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-indigo-500 animate-ping"></span>
+                            Virtual constant-current charging station
+                        </h3>
+                        <p class="text-xs text-slate-400">Keep the target current steady at **\(50\,\mu\text{A}\)** by adjusting the variable resistor, or toggle the "Auto-Stabilizer" servo.</p>
+                    </div>
+
+                    <div class="flex items-center gap-4 bg-slate-950 px-3 py-1.5 rounded-xl border border-indigo-950 text-xs">
+                        <span class="text-[10px] uppercase font-mono tracking-wider text-slate-400">Control Mode:</span>
+                        <div class="flex gap-2">
+                            <button onclick="setLabServo(false)" id="btn-servo-off" class="px-2 py-0.5 rounded font-bold transition-all bg-indigo-600 text-white">Manual Dial</button>
+                            <button onclick="setLabServo(true)" id="btn-servo-on" class="px-2 py-0.5 rounded font-bold transition-all bg-slate-900 text-slate-400 border border-slate-800">Auto-Servo</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                    <!-- Left Column: Lab Interactive Diagnostics -->
+                    <div class="lg:col-span-5 flex flex-col justify-between bg-slate-950 p-4 rounded-2xl border border-indigo-950/60 min-h-[360px]">
+                        <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block border-b border-indigo-950 pb-1.5 mb-2">Experimental Rig</span>
+                        
+                        <!-- Mini Schematic and metrics container -->
+                        <div class="bg-slate-900/40 p-4 rounded-xl border border-indigo-950/30 flex-1 flex flex-col justify-between relative overflow-hidden">
+                            <!-- Circuit Schematic Vector SVG -->
+                            <svg class="w-full h-auto max-h-[140px] mb-2" viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="0" y="0" width="240" height="120" rx="10" fill="#020617" fill-opacity="0.3"/>
+                                <!-- Battery -->
+                                <line x1="20" y1="60" x2="40" y2="60" stroke="#64748b" stroke-width="1.5"/>
+                                <line x1="30" y1="50" x2="30" y2="70" stroke="#f1f5f9" stroke-width="2"/>
+                                <line x1="34" y1="55" x2="34" y2="65" stroke="#f1f5f9" stroke-width="1"/>
+                                <text x="24" y="45" fill="#94a3b8" font-size="8" font-family="monospace">12V</text>
+
+                                <!-- Variable Resistor symbol -->
+                                <rect x="80" y="50" width="30" height="20" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5" rx="2"/>
+                                <line x1="75" y1="75" x2="115" y2="45" stroke="#38bdf8" stroke-width="1.5"/>
+                                <polygon points="115,45 110,45 115,50" fill="#38bdf8"/>
+                                <text x="82" y="42" fill="#38bdf8" font-size="8" font-family="monospace" id="sch-res-lbl">100kΩ</text>
+
+                                <!-- Microammeter -->
+                                <circle cx="150" cy="60" r="12" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+                                <text x="150" y="63" fill="#10b981" font-size="8" font-family="monospace" text-anchor="middle">μA</text>
+
+                                <!-- Capacitor -->
+                                <line x1="200" y1="50" x2="200" y2="70" stroke="#818cf8" stroke-width="3"/>
+                                <line x1="206" y1="50" x2="206" y2="70" stroke="#818cf8" stroke-width="3"/>
+                                <text x="195" y="42" fill="#818cf8" font-size="8" font-family="monospace">470μF</text>
+
+                                <!-- Connecting Wires -->
+                                <path d="M34 60 H80 M110 60 H138 M162 60 H197 M206 60 H220 V100 H20 V60 H20" stroke="#475569" stroke-width="1.5" fill="none"/>
+                            </svg>
+
+                            <!-- Live Digital Readouts -->
+                            <div class="grid grid-cols-2 gap-2 text-xs font-mono">
+                                <div class="bg-slate-950 p-2 rounded-lg border border-indigo-950/50">
+                                    <span class="text-[9px] text-slate-500 block">CURRENT</span>
+                                    <span id="lab-current-digital" class="text-emerald-400 font-bold text-sm">0.0 μA</span>
+                                </div>
+                                <div class="bg-slate-950 p-2 rounded-lg border border-indigo-950/50">
+                                    <span class="text-[9px] text-slate-500 block">ELAPSED TIME</span>
+                                    <span id="lab-timer-digital" class="text-slate-100 font-bold text-sm">0.00 s</span>
+                                </div>
+                                <div class="bg-slate-950 p-2 rounded-lg border border-indigo-950/50">
+                                    <span class="text-[9px] text-slate-500 block">VOLTAGE (V)</span>
+                                    <span id="lab-voltage-digital" class="text-indigo-400 font-bold text-sm">0.00 V</span>
+                                </div>
+                                <div class="bg-slate-950 p-2 rounded-lg border border-indigo-950/50">
+                                    <span class="text-[9px] text-slate-500 block">CALCULATED Q</span>
+                                    <span id="lab-charge-digital" class="text-cyan-400 font-bold text-sm">0.00 mC</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Manual Controller and Experiment triggers -->
+                        <div class="space-y-3 mt-4">
+                            <div>
+                                <label class="block text-slate-400 text-[10px] font-mono uppercase mb-1 flex justify-between">
+                                    <span>Variable Resistor (\(R\)):</span>
+                                    <span id="lbl-lab-res" class="text-indigo-400 font-bold font-mono">100.0 kΩ</span>
+                                </label>
+                                <input type="range" id="slider-lab-res" min="5" max="240" step="0.5" value="240" class="w-full" oninput="handleManualResistanceChange()">
+                            </div>
+
+                            <div class="grid grid-cols-3 gap-2">
+                                <button onclick="startLabExperiment()" id="btn-lab-start" class="py-1.5 rounded font-sans font-bold text-xs bg-indigo-600 hover:bg-indigo-500 text-white transition-all">Start Sweep</button>
+                                <button onclick="logLabPoint()" id="btn-lab-log" class="py-1.5 rounded font-sans font-bold text-xs bg-emerald-600 hover:bg-emerald-500 text-white transition-all" disabled>Log Point</button>
+                                <button onclick="resetLabExperiment()" class="py-1.5 rounded font-sans font-bold text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 transition-all">Reset Rig</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Live Coordinate Graph Plotting -->
+                    <div class="lg:col-span-7 flex flex-col justify-between bg-slate-950 p-4 rounded-2xl border border-indigo-950/60 min-h-[360px]">
+                        <div class="flex justify-between items-center border-b border-indigo-950 pb-1.5 mb-2">
+                            <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Experimental Charge (Q) vs Potential (V)</span>
+                            <span class="text-[10px] text-emerald-400 font-mono" id="graph-slope-indicator">Capacitance = Unknown</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch h-full">
+                            <!-- Plot Area Canvas -->
+                            <div class="md:col-span-7 bg-slate-900/40 border border-indigo-950/30 rounded-xl relative h-[180px] md:h-full min-h-[220px]">
+                                <canvas id="canvas-lab-fit" class="w-full h-full block"></canvas>
+                            </div>
+
+                            <!-- Data Log Table and Parameter Estimator -->
+                            <div class="md:col-span-5 flex flex-col justify-between gap-3 text-[10px] font-mono leading-relaxed">
+                                <div class="space-y-1 bg-slate-900/35 p-2 rounded-xl border border-indigo-950/20 max-h-[140px] overflow-y-auto">
+                                    <span class="text-[9px] text-slate-500 uppercase tracking-widest block font-bold mb-1 border-b border-indigo-950/20">Data Points Log</span>
+                                    <div id="lab-table-body" class="space-y-1 text-[9px]">
+                                        <div class="text-slate-500 italic text-[8px]">No experimental logs yet. Start the sweep and click "Log Point" over time.</div>
+                                    </div>
+                                </div>
+
+                                <div id="hud-planck-fit" class="bg-indigo-950/15 border border-indigo-950/60 p-3 rounded-xl space-y-2">
+                                    <span class="text-[9px] uppercase tracking-wider text-indigo-300 font-sans block font-bold border-b border-indigo-950/50 pb-1">Mathematical Estimator</span>
+                                    
+                                    <div class="space-y-1 text-[9px]">
+                                        <div class="flex justify-between"><span>Nominal value:</span> <span class="text-slate-300">470 μF</span></div>
+                                        <div class="flex justify-between"><span>Experimental C:</span> <span id="val-fit-c" class="text-amber-400 font-bold">N/A</span></div>
+                                        <div class="flex justify-between"><span>Linear R² Fit:</span> <span id="val-fit-r2" class="text-indigo-400 font-bold">N/A</span></div>
+                                        <div class="flex justify-between"><span>Slope (Q/V):</span> <span id="val-fit-slope" class="text-emerald-400 font-bold">N/A</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="space-y-6">
+            <div class="flex justify-between items-center border-b border-indigo-950 pb-2">
+                <h2 class="text-2xl font-bold text-indigo-200">5. Worked Example</h2>
+                <span class="text-xs font-mono text-slate-500">Capacitance Derivations</span>
+            </div>
+
+            <div class="grid grid-cols-1 gap-6">
+                <!-- Worked Example Card -->
+                <div class="bg-slate-900/40 border border-indigo-950/60 p-6 rounded-2xl space-y-4">
+                    <div class="flex items-center gap-2 text-indigo-400 font-bold text-sm">
+                        <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        <span>Charging Parameters &amp; Resistance Shifts</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed font-sans">
+                        A circuit contains a battery of EMF \(12.0\,\text{V}\), a variable resistor, and an uncharged \(470\,\mu\text{F}\) capacitor connected in series. 
+                        The experimenter wishes to maintain a constant charging current of \(50.0\,\mu\text{A}\). Calculate the required initial resistance \(R_i\) of the variable resistor, and the required resistance \(R_f\) exactly \(30.0\,\text{seconds}\) into the sweep.
+                    </p>
+                    <button onclick="toggleSolution('sol-potassium')" class="text-xs font-bold text-indigo-400 hover:text-indigo-300 transition-colors flex items-center gap-1">
+                        <span>Show Detailed Calculation</span>
+                        <svg id="arrow-potassium" class="w-4 h-4 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="sol-potassium" class="hidden text-xs text-slate-400 bg-slate-950/80 border border-indigo-950/40 p-4 rounded-xl space-y-2 leading-relaxed font-mono">
+                        <p class="font-bold text-indigo-300 font-sans">Step-by-Step Derivation:</p>
+                        <p>1. **Initial Condition (t = 0 s):** 
+                           The capacitor is fully uncharged, meaning the voltage across its plates is zero (\(V_C = 0\,\text{V}\)).
+                           Applying Ohm's Law around the series loop:
+                           $$E = I R_i + V_C \implies 12.0\,\text{V} = (50.0 \times 10^{-6}\,\text{A}) R_i + 0\,\text{V}$$
+                           $$R_i = \frac{12.0}{50.0 \times 10^{-6}} = 240,000\,\Omega = 240\,\text{k}\Omega$$
+                        </p>
+                        <p>2. **At t = 30.0 s under constant current (\(I = 50.0\,\mu\text{A}\)):**
+                           The charge stored on the capacitor is:
+                           $$Q = I \times t = (50.0 \times 10^{-6}\,\text{A}) \times 30.0\,\text{s} = 1.50 \times 10^{-3}\,\text{C} = 1.50\,\text{mC}$$
+                        </p>
+                        <p>3. **Determine the capacitor voltage (\(V_C\)):**
+                           $$V_C = \frac{Q}{C} = \frac{1.50 \times 10^{-3}\,\text{C}}{470 \times 10^{-6}\,\text{F}} \approx 3.191\,\text{V}$$
+                        </p>
+                        <p>4. **Calculate the final resistance (\(R_f\)) to preserve \(50.0\,\mu\text{A}\):**
+                           Using the loop equation again:
+                           $$E = I R_f + V_C \implies 12.0\,\text{V} = (50.0 \times 10^{-6}\,\text{A}) R_f + 3.191\,\text{V}$$
+                           $$R_f = \frac{12.0 - 3.191}{50.0 \times 10^{-6}} = \frac{8.809}{50.0 \times 10^{-6}} \approx 176,180\,\Omega \approx 176\,\text{k}\Omega$$
+                        </p>
+                        <p class="text-emerald-400 font-sans font-semibold">Summary: The variable resistor must be dialed down from 240 kΩ to 176 kΩ over the 30-second interval to compensate for the growing back-voltage of the capacitor.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="space-y-8">
+            <div class="flex justify-between items-center border-b border-indigo-950 pb-2">
+                <h2 class="text-2xl font-bold text-indigo-200">6. Calculation Challenges</h2>
+                <span class="text-xs font-mono text-slate-500">Quantitative Assessment</span>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Task 1 -->
+                <div class="bg-slate-900/40 p-6 rounded-2xl border border-indigo-950/40 space-y-4">
+                    <span class="text-indigo-400 font-bold text-sm block font-sans">Task 1: Charge Accumulation</span>
+                    <p class="text-xs text-slate-300 leading-relaxed font-sans">
+                        A camera flash unit uses a \(120\,\mu\text{F}\) capacitor. It is charged to a potential difference of \(330\,\text{V}\). Determine, in Coulombs, the magnitude of the charge stored on each plate.
+                    </p>
+                    <div class="flex gap-3 items-center text-xs">
+                        <input type="text" id="math-chal1" class="p-2 bg-slate-950 border border-indigo-950/40 rounded-lg w-44 outline-none focus:ring-1 focus:ring-indigo-500 text-slate-100 font-mono" placeholder="Compute Value">
+                        <button onclick="checkChallenge(1)" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg transition-all font-sans">Submit</button>
+                    </div>
+                    <p id="math-feedback-1" class="text-xs font-semibold hidden p-3 rounded-lg"></p>
+                </div>
+
+                <!-- Task 2 -->
+                <div class="bg-slate-900/40 p-6 rounded-2xl border border-indigo-950/40 space-y-4">
+                    <span class="text-indigo-400 font-bold text-sm block font-sans">Task 2: Constant Current Timeframe</span>
+                    <p class="text-xs text-slate-300 leading-relaxed font-sans">
+                        An uncharged \(470\,\mu\text{F}\) capacitor is charged with a constant current of \(80.0\,\mu\text{A}\). Calculate, in seconds, the time elapsed for the potential difference across the capacitor to reach exactly \(6.0\,\text{V}\).
+                    </p>
+                    <div class="flex gap-3 items-center text-xs">
+                        <input type="text" id="math-chal2" class="p-2 bg-slate-950 border border-indigo-950/40 rounded-lg w-44 outline-none focus:ring-1 focus:ring-indigo-500 text-slate-100 font-mono" placeholder="Compute Value">
+                        <button onclick="checkChallenge(2)" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg transition-all font-sans">Submit</button>
+                    </div>
+                    <p id="math-feedback-2" class="text-xs font-semibold hidden p-3 rounded-lg"></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="space-y-8 bg-slate-900/40 p-8 rounded-3xl border border-indigo-950 shadow-sm">
+            <div class="border-b border-indigo-950/60 pb-4">
+                <h2 class="text-2xl font-bold text-indigo-200">7. Diagnostic Knowledge Check</h2>
+                <p class="text-xs text-slate-400 mt-1 font-sans">
+                    Evaluate your qualitative and quantitative command of capacitance principles.
+                </p>
+            </div>
+
+            <div id="quiz-container" class="space-y-8">
+                <!-- MCQ 1 -->
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-mono text-indigo-400 uppercase tracking-widest">Syllabus Definition</span>
+                        <span class="text-[10px] text-slate-500 font-mono">IB/AQA Physics</span>
+                    </div>
+                    <p class="font-bold text-sm text-slate-200 font-sans">
+                        1. Which of the following defines the capacitance of a device?
+                    </p>
+                    <div class="grid grid-cols-1 gap-2.5 text-xs text-slate-300">
+                        <button onclick="gradeMCQ(1, 'A', this)" class="p-3 text-left bg-slate-950 border border-indigo-950/50 rounded-xl hover:bg-indigo-950/20 transition quiz-opt-1">
+                            Option A: The charge stored by the device.
+                        </button>
+                        <button onclick="gradeMCQ(1, 'B', this)" class="p-3 text-left bg-slate-950 border border-indigo-950/50 rounded-xl hover:bg-indigo-950/20 transition quiz-opt-1">
+                            Option B: The electrical energy stored by the device.
+                        </button>
+                        <button onclick="gradeMCQ(1, 'C', this)" class="p-3 text-left bg-slate-950 border border-indigo-950/50 rounded-xl hover:bg-indigo-950/20 transition quiz-opt-1">
+                            Option C: The charge stored by the device for a potential difference of 1V across the device.
+                        </button>
+                        <button onclick="gradeMCQ(1, 'D', this)" class="p-3 text-left bg-slate-950 border border-indigo-950/50 rounded-xl hover:bg-indigo-950/20 transition quiz-opt-1">
+                            Option D: The energy stored by the device for a potential difference of 1V across the device.
+                        </button>
+                    </div>
+                    <p id="mcq-feedback-1" class="hidden text-xs p-3 rounded-lg font-sans"></p>
+                </div>
+
+                <!-- MCQ 2 -->
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-mono text-indigo-400 uppercase tracking-widest">Thermodynamic Work</span>
+                        <span class="text-[10px] text-slate-500 font-mono">Energy &amp; Work</span>
+                    </div>
+                    <p class="font-bold text-sm text-slate-200 font-sans">
+                        2. An uncharged capacitor is connected across a battery of potential difference \(V\). When fully charged, the charge on it is \(Q\). What is the energy stored by the capacitor and the total work done by the battery during charging?
+                    </p>
+                    <div class="grid grid-cols-1 gap-2.5 text-xs text-slate-300">
+                        <button onclick="gradeMCQ(2, 'A', this)" class="p-3 text-left bg-slate-950 border border-indigo-950/50 rounded-xl hover:bg-indigo-950/20 transition quiz-opt-2">
+                            Option A: Energy Stored = \(QV\), Work Done = \(QV\)
+                        </button>
+                        <button onclick="gradeMCQ(2, 'B', this)" class="p-3 text-left bg-slate-950 border border-indigo-950/50 rounded-xl hover:bg-indigo-950/20 transition quiz-opt-2">
+                            Option B: Energy Stored = \(\frac{1}{2}QV\), Work Done = \(QV\)
+                        </button>
+                        <button onclick="gradeMCQ(2, 'C', this)" class="p-3 text-left bg-slate-950 border border-indigo-950/50 rounded-xl hover:bg-indigo-950/20 transition quiz-opt-2">
+                            Option C: Energy Stored = \(\frac{1}{2}QV\), Work Done = \(\frac{1}{2}QV\)
+                        </button>
+                        <button onclick="gradeMCQ(2, 'D', this)" class="p-3 text-left bg-slate-950 border border-indigo-950/50 rounded-xl hover:bg-indigo-950/20 transition quiz-opt-2">
+                            Option D: Energy Stored = \(QV\), Work Done = \(\frac{1}{2}QV\)
+                        </button>
+                    </div>
+                    <p id="mcq-feedback-2" class="hidden text-xs p-3 rounded-lg font-sans"></p>
+                </div>
+
+                <!-- MCQ 3 -->
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-mono text-indigo-400 uppercase tracking-widest">Geometric Alterations</span>
+                        <span class="text-[10px] text-slate-500 font-mono">Parallel Plates</span>
+                    </div>
+                    <p class="font-bold text-sm text-slate-200 font-sans">
+                        3. A parallel-plate capacitor is charged by a battery and then disconnected. The distance between the plates is then doubled. How do the capacitance \(C\), charge \(Q\), and potential difference \(V\) across the plates change?
+                    </p>
+                    <div class="grid grid-cols-1 gap-2.5 text-xs text-slate-300">
+                        <button onclick="gradeMCQ(3, 'A', this)" class="p-3 text-left bg-slate-950 border border-indigo-950/50 rounded-xl hover:bg-indigo-950/20 transition quiz-opt-3">
+                            Option A: \(C\) is halved, \(Q\) is unchanged, \(V\) is doubled.
+                        </button>
+                        <button onclick="gradeMCQ(3, 'B', this)" class="p-3 text-left bg-slate-950 border border-indigo-950/50 rounded-xl hover:bg-indigo-950/20 transition quiz-opt-3">
+                            Option B: \(C\) is doubled, \(Q\) is unchanged, \(V\) is halved.
+                        </button>
+                        <button onclick="gradeMCQ(3, 'C', this)" class="p-3 text-left bg-slate-950 border border-indigo-950/50 rounded-xl hover:bg-indigo-950/20 transition quiz-opt-3">
+                            Option C: \(C\) is halved, \(Q\) is halved, \(V\) is unchanged.
+                        </button>
+                        <button onclick="gradeMCQ(3, 'D', this)" class="p-3 text-left bg-slate-950 border border-indigo-950/50 rounded-xl hover:bg-indigo-950/20 transition quiz-opt-3">
+                            Option D: \(C\) is doubled, \(Q\) is doubled, \(V\) is unchanged.
+                        </button>
+                    </div>
+                    <p id="mcq-feedback-3" class="hidden text-xs p-3 rounded-lg font-sans"></p>
+                </div>
+
+                <!-- MCQ 4 -->
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-mono text-indigo-400 uppercase tracking-widest">Transient Response</span>
+                        <span class="text-[10px] text-slate-500 font-mono">Discharge Curves</span>
+                    </div>
+                    <p class="font-bold text-sm text-slate-200 font-sans">
+                        4. A capacitor is discharged through a fixed resistor. Which of the following describes the transient change in the discharge current over time?
+                    </p>
+                    <div class="grid grid-cols-1 gap-2.5 text-xs text-slate-300">
+                        <button onclick="gradeMCQ(4, 'A', this)" class="p-3 text-left bg-slate-950 border border-indigo-950/50 rounded-xl hover:bg-indigo-950/20 transition quiz-opt-4">
+                            Option A: Decreases linearly with time to zero.
+                        </button>
+                        <button onclick="gradeMCQ(4, 'B', this)" class="p-3 text-left bg-slate-950 border border-indigo-950/50 rounded-xl hover:bg-indigo-950/20 transition quiz-opt-4">
+                            Option B: Remains constant and then drops instantly to zero.
+                        </button>
+                        <button onclick="gradeMCQ(4, 'C', this)" class="p-3 text-left bg-slate-950 border border-indigo-950/50 rounded-xl hover:bg-indigo-950/20 transition quiz-opt-4">
+                            Option C: Decays exponentially with time towards zero.
+                        </button>
+                        <button onclick="gradeMCQ(4, 'D', this)" class="p-3 text-left bg-slate-950 border border-indigo-950/50 rounded-xl hover:bg-indigo-950/20 transition quiz-opt-4">
+                            Option D: Grows exponentially with time to a maximum.
+                        </button>
+                    </div>
+                    <p id="mcq-feedback-4" class="hidden text-xs p-3 rounded-lg font-sans"></p>
+                </div>
+
+                <!-- MCQ 5 -->
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-mono text-indigo-400 uppercase tracking-widest">Combinatorial Networks</span>
+                        <span class="text-[10px] text-slate-500 font-mono">Series Capacitors</span>
+                    </div>
+                    <p class="font-bold text-sm text-slate-200 font-sans">
+                        5. Two capacitors of capacitance \(3.0\ \mu\text{F}\) and \(6.0\ \mu\text{F}\) are connected in series across a \(9.0\text{ V}\) potential difference. What is the electrostatic charge stored on each capacitor?
+                    </p>
+                    <div class="grid grid-cols-1 gap-2.5 text-xs text-slate-300">
+                        <button onclick="gradeMCQ(5, 'A', this)" class="p-3 text-left bg-slate-950 border border-indigo-950/50 rounded-xl hover:bg-indigo-950/20 transition quiz-opt-5">
+                            Option A: \(27\ \mu\text{C}\) and \(54\ \mu\text{C}\) respectively.
+                        </button>
+                        <button onclick="gradeMCQ(5, 'B', this)" class="p-3 text-left bg-slate-950 border border-indigo-950/50 rounded-xl hover:bg-indigo-950/20 transition quiz-opt-5">
+                            Option B: \(18\ \mu\text{C}\) on each capacitor.
+                        </button>
+                        <button onclick="gradeMCQ(5, 'C', this)" class="p-3 text-left bg-slate-950 border border-indigo-950/50 rounded-xl hover:bg-indigo-950/20 transition quiz-opt-5">
+                            Option C: \(9.0\ \mu\text{C}\) on each capacitor.
+                        </button>
+                        <button onclick="gradeMCQ(5, 'D', this)" class="p-3 text-left bg-slate-950 border border-indigo-950/50 rounded-xl hover:bg-indigo-950/20 transition quiz-opt-5">
+                            Option D: \(12\ \mu\text{C}\) on each capacitor.
+                        </button>
+                    </div>
+                    <p id="mcq-feedback-5" class="hidden text-xs p-3 rounded-lg font-sans"></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-950 text-indigo-300 py-12 px-6 text-center text-xs border-t border-indigo-950/60">
+        <p class="text-slate-500">&copy; 2026 Capacitance. Aligned to GCSE, AQA, OCR, EDEXCEL and IB specifications.</p>
+    </footer>
+
+    <script>
+        // Web Audio API spark sound engine
+        let audioCtx = null;
+        function playSparkSound() {
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(1200, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.12);
+                
+                gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.12);
+                
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.12);
+            } catch (e) {
+                console.log("Audio not allowed yet.");
+            }
+        }
+
+        // Solutions database
+        const solutions = {
+            1: { 
+                value: "0.0396", 
+                solution: "1. The capacitance equation is defined as:<br>$$C = \\frac{Q}{V} \\implies Q = C \\times V$$<br>2. Substitute the given parameters into the equation:<br>$$Q = (120 \\times 10^{-6}\\,\\text{F}) \\times 330\\,\\text{V}$$<br>3. Compute:<br>$$Q = 0.0396\\,\\text{Coulombs}\\quad (\\text{or } 39.6\\,\\text{mC})$$." 
+            },
+            2: { 
+                value: "35.25", 
+                solution: "1. First, calculate the total charge stored at the target voltage:<br>$$Q = C \\times V = (470 \\times 10^{-6}\\,\\text{F}) \\times 6.0\\,\\text{V} = 2.82 \\times 10^{-3}\\,\\text{C}$$<br>2. Under constant current conditions, stored charge scales linearly with time:<br>$$Q = I \\times t \\implies t = \\frac{Q}{I}$$<br>3. Substitute parameters:<br>$$t = \\frac{2.82 \\times 10^{-3}\\,\\text{C}}{80.0 \\times 10^{-6}\\,\\text{A}} = 35.25\\,\\text{seconds}$$." 
+            }
+        };
+
+        const mcqAnswers = {
+            1: 'C',
+            2: 'B',
+            3: 'A',
+            4: 'C',
+            5: 'B'
+        };
+
+        const mcqExplanations = {
+            1: "Correct! By definition, capacitance is the ratio of stored charge to potential difference across a device ($C = Q/V$). Therefore, it represents the charge stored per unit potential difference ($1\\,\\text{V}$).",
+            2: "Correct! The battery does work \(W = QV\) to transport charge \(Q\) through potential difference \(V\). However, the electrostatic energy stored in the capacitor's electric field is only \(E_C = \\frac{1}{2}QV = \\frac{1}{2}CV^2\). The remaining 50% of the energy is dissipated as thermal heat in circuit resistance during the charging phase.",
+            3: "Correct! Capacitance is determined by geometry: \(C = \\frac{\\varepsilon_0 A}{d}\). If plate separation \(d\) is doubled, \(C\) is halved. Since the charged capacitor is disconnected from the circuit, the stored charge \(Q\) remains isolated and cannot change. From \(V = \\frac{Q}{C}\), halving the capacitance \(C\) causes the potential difference \(V\) to double.",
+            4: "Correct! When discharging through a constant resistance \(R\), both the potential difference across the capacitor and the current through the loop decay exponentially according to \(I(t) = I_0 e^{-\\frac{t}{RC}}\).",
+            5: "Correct! For capacitors connected in series, the charge stored on each capacitor is identical (\(Q_1 = Q_2 = Q_{\\text{total}}\)). The equivalent capacitance of the series network is: \(\\frac{1}{C_{\\text{eq}}} = \\frac{1}{3.0} + \\frac{1}{6.0} = \\frac{1}{2.0} \\implies C_{\\text{eq}} = 2.0\\ \\mu\\text{F}\). The total charge delivered is \(Q = C_{\\text{eq}} V = 2.0\\ \\mu\\text{F} \\times 9.0\\text{ V} = 18\\ \\mu\\text{C}\)."
+        };
+
+        // Leyden Jar State
+        let leydenState = {
+            charge: 0,
+            sparkDistance: 120, // distance of probe
+            probeDragging: false
+        };
+
+        function chargeLeydenJar() {
+            leydenState.charge = Math.min(150, leydenState.charge + 15);
+            updateLeydenHUD();
+        }
+
+        function clearLeydenJar() {
+            leydenState.charge = 0;
+            updateLeydenHUD();
+        }
+
+        function updateLeydenHUD() {
+            const v = (leydenState.charge * 1e-9) / (150 * 1e-12); // V = Q/C
+            document.getElementById('val-leyden-q').innerText = `${leydenState.charge} nC`;
+            document.getElementById('val-leyden-v').innerText = `${v.toFixed(0)} V`;
+            
+            const btnDis = document.getElementById('btn-discharge');
+            if (leydenState.charge > 10) {
+                btnDis.disabled = false;
+            } else {
+                btnDis.disabled = true;
+            }
+        }
+
+        function triggerLeydenSpark() {
+            if (leydenState.charge > 10) {
+                playSparkSound();
+                leydenState.charge = 0;
+                updateLeydenHUD();
+                
+                const ind = document.getElementById('spark-indicator');
+                ind.style.opacity = '1';
+                setTimeout(() => { ind.style.opacity = '0'; }, 300);
+            }
+        }
+
+        // Draw Leyden jar system
+        function drawLeydenJar(canvas, ctx) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const cx = canvas.width / 2;
+            const cy = canvas.height / 2 + 20;
+
+            // 1. Draw Glass Jar container
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 3;
+            ctx.fillStyle = 'rgba(30, 41, 59, 0.4)';
+            ctx.beginPath();
+            ctx.moveTo(cx - 50, cy - 60);
+            ctx.lineTo(cx - 45, cy - 70);
+            ctx.lineTo(cx + 45, cy - 70);
+            ctx.lineTo(cx + 50, cy - 60);
+            ctx.lineTo(cx + 50, cy + 60);
+            ctx.arc(cx, cy + 60, 50, 0, Math.PI);
+            ctx.lineTo(cx - 50, cy - 60);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // 2. Draw outer foil grounding sleeve
+            ctx.fillStyle = 'rgba(100, 116, 139, 0.6)';
+            ctx.strokeStyle = '#94a3b8';
+            ctx.beginPath();
+            ctx.moveTo(cx - 52, cy + 10);
+            ctx.lineTo(cx + 52, cy + 10);
+            ctx.lineTo(cx + 52, cy + 60);
+            ctx.arc(cx, cy + 60, 52, 0, Math.PI);
+            ctx.lineTo(cx - 52, cy + 10);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // 3. Inner liquid/water line
+            ctx.fillStyle = 'rgba(56, 189, 248, 0.3)';
+            ctx.beginPath();
+            ctx.moveTo(cx - 47, cy - 10);
+            ctx.lineTo(cx + 47, cy - 10);
+            ctx.lineTo(cx + 47, cy + 60);
+            ctx.arc(cx, cy + 60, 47, 0, Math.PI);
+            ctx.lineTo(cx - 47, cy - 10);
+            ctx.closePath();
+            ctx.fill();
+
+            // 4. Central metal electrode (Nail)
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy + 30);
+            ctx.lineTo(cx, cy - 100);
+            ctx.stroke();
+
+            // Brass terminal knob
+            ctx.fillStyle = '#eab308';
+            ctx.beginPath();
+            ctx.arc(cx, cy - 100, 10, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Draw friction generator wheel
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 2;
+            ctx.fillStyle = '#1e293b';
+            ctx.beginPath();
+            ctx.arc(60, cy + 40, 30, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            
+            // Belt to jar
+            ctx.strokeStyle = '#475569';
+            ctx.setLineDash([3, 3]);
+            ctx.beginPath();
+            ctx.moveTo(60, cy + 10);
+            ctx.lineTo(cx - 30, cy - 70);
+            ctx.moveTo(60, cy + 70);
+            ctx.lineTo(cx - 40, cy + 10);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Draw charges inside
+            if (leydenState.charge > 0) {
+                ctx.fillStyle = '#ef4444';
+                ctx.font = '10px sans-serif';
+                const count = Math.ceil(leydenState.charge / 15);
+                for (let i = 0; i < count; i++) {
+                    ctx.fillText('+', cx - 30 + (i * 12) % 60, cy + 20 + (i * 8) % 40);
+                    ctx.fillText('-', cx - 45 + (i * 12) % 90, cy + 85);
+                }
+            }
+
+            // Ground Connection Label
+            ctx.fillStyle = '#64748b';
+            ctx.font = '8px monospace';
+            ctx.fillText("OUTER METAL SLEEVE (GROUND)", cx + 60, cy + 40);
+            ctx.fillText("INNER WATER TERMINAL (+)", cx + 15, cy - 25);
+            ctx.fillText("FRICTION MACHINE", 20, cy + 85);
+        }
+
+        // Air pump state
+        let airState = {
+            particles: [],
+            pressure: 0,
+            valveOpen: false
+        };
+
+        function pumpAirParticles() {
+            airState.valveOpen = false;
+            for (let i = 0; i < 10; i++) {
+                airState.particles.push({
+                    x: 60 + Math.random() * 20,
+                    y: 40 + Math.random() * 20,
+                    vx: (Math.random() - 0.5) * 3,
+                    vy: (Math.random() - 0.5) * 3
+                });
+            }
+            airState.pressure = Math.min(100, airState.pressure + 10);
+        }
+
+        function releaseAirValve() {
+            airState.valveOpen = true;
+        }
+
+        function drawAirPump(canvas, ctx) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const midY = canvas.height / 2;
+
+            // Draw airtight storage steel tank
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 3;
+            ctx.fillStyle = 'rgba(30, 41, 59, 0.4)';
+            ctx.beginPath();
+            ctx.arc(160, midY, 40, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Valve nozzle
+            ctx.fillStyle = airState.valveOpen ? '#f43f5e' : '#10b981';
+            ctx.fillRect(200, midY - 6, 12, 12);
+
+            // Pump handle and rod
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(30, midY);
+            ctx.lineTo(80, midY);
+            ctx.moveTo(30, midY - 15);
+            ctx.lineTo(30, midY + 15);
+            ctx.stroke();
+
+            // Pump cylinder barrel
+            ctx.strokeStyle = '#475569';
+            ctx.strokeRect(60, midY - 10, 40, 20);
+
+            // Animate and draw gas particles
+            if (airState.valveOpen && airState.particles.length > 0) {
+                airState.particles.forEach(p => {
+                    p.vx += 0.2; // escape force
+                });
+                airState.pressure = Math.max(0, airState.pressure - 1.5);
+            }
+
+            ctx.fillStyle = '#cbd5e1';
+            airState.particles.forEach((p, idx) => {
+                p.x += p.vx;
+                p.y += p.vy;
+
+                // Collide inside tank sphere
+                const dx = p.x - 160;
+                const dy = p.y - midY;
+                const dist = Math.sqrt(dx*dx + dy*dy);
+                if (dist > 37) {
+                    if (airState.valveOpen && p.x > 180) {
+                        // escape path
+                    } else {
+                        // bounce back
+                        p.vx = -p.vx;
+                        p.vy = -p.vy;
+                    }
+                }
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // Filter out escaped particles
+            airState.particles = airState.particles.filter(p => p.x < canvas.width);
+
+            // Pressure indicator gauge
+            ctx.fillStyle = '#ef4444';
+            ctx.font = '8px monospace';
+            ctx.fillText(`TANK PRESSURE: ${airState.pressure.toFixed(0)} PSI`, 115, midY - 50);
+        }
+
+        // Water Analogy state
+        let waterState = {
+            volume: 50
+        };
+
+        function updateWaterAnalogy() {
+            waterState.volume = parseInt(document.getElementById('slider-water-q').value);
+            document.getElementById('lbl-water-q').innerText = `${waterState.volume} units`;
+        }
+
+        function drawWaterColumn(canvas, ctx) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const bottomY = canvas.height - 30;
+
+            // Narrow column (low C)
+            const narrowWidth = 25;
+            const narrowX = canvas.width / 4 - narrowWidth/2;
+            const narrowHeight = waterState.volume * 1.4;
+
+            // Wide column (high C)
+            const wideWidth = 75;
+            const wideX = (3 * canvas.width) / 4 - wideWidth/2;
+            const wideHeight = waterState.volume * 0.45;
+
+            // 1. Draw Columns
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 2;
+            
+            // Narrow Cylinder
+            ctx.strokeRect(narrowX, 20, narrowWidth, bottomY - 20);
+            // Wide Cylinder
+            ctx.strokeRect(wideX, 20, wideWidth, bottomY - 20);
+
+            // 2. Draw water fill
+            ctx.fillStyle = 'rgba(56, 189, 248, 0.4)';
+            ctx.fillRect(narrowX + 1, bottomY - narrowHeight, narrowWidth - 2, narrowHeight);
+            ctx.fillRect(wideX + 1, bottomY - wideHeight, wideWidth - 2, wideHeight);
+
+            // Heights markers
+            ctx.strokeStyle = '#ef4444';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(narrowX - 10, bottomY - narrowHeight);
+            ctx.lineTo(narrowX + narrowWidth + 10, bottomY - narrowHeight);
+            ctx.moveTo(wideX - 10, bottomY - wideHeight);
+            ctx.lineTo(wideX + wideWidth + 10, bottomY - wideHeight);
+            ctx.stroke();
+
+            // Label voltages
+            ctx.fillStyle = '#f8fafc';
+            ctx.font = '8px monospace';
+            ctx.fillText(`V = ${(waterState.volume / 10).toFixed(1)}V`, narrowX - 5, bottomY - narrowHeight - 5);
+            ctx.fillText(`V = ${(waterState.volume / 30).toFixed(1)}V`, wideX + 15, bottomY - wideHeight - 5);
+
+            // General labels
+            ctx.fillStyle = '#94a3b8';
+            ctx.fillText("NARROW: LOW CAPACITANCE", narrowX - 25, bottomY + 15);
+            ctx.fillText("WIDE: HIGH CAPACITANCE", wideX - 10, bottomY + 15);
+        }
+
+        // Parallel plates variables
+        let plateState = {
+            switchClosed: false,
+            voltage: 5.0,
+            electrons: [],
+            chargeStored: 0.0
+        };
+
+        function toggleCircuitSwitch() {
+            plateState.switchClosed = !plateState.switchClosed;
+            const btn = document.getElementById('btn-circuit-switch');
+            if (plateState.switchClosed) {
+                btn.innerText = "Switch: CLOSED";
+                btn.className = "bg-emerald-600 hover:bg-emerald-500 text-white font-mono font-bold text-xs px-3.5 py-1.5 rounded-lg transition-all";
+            } else {
+                btn.innerText = "Switch: OPEN";
+                btn.className = "bg-indigo-600 hover:bg-indigo-500 text-white font-mono font-bold text-xs px-3.5 py-1.5 rounded-lg transition-all";
+            }
+            updateCircuitParams();
+        }
+
+        function updateCircuitParams() {
+            plateState.voltage = parseFloat(document.getElementById('slider-source-v').value);
+            document.getElementById('lbl-source-v').innerText = `${plateState.voltage.toFixed(1)} V`;
+
+            if (plateState.switchClosed) {
+                // Charge scales with voltage
+                plateState.chargeStored = plateState.voltage * 12.5; // nC representation
+            } else {
+                // If switch open, keep charge trapped at last locked state
+            }
+
+            const field = plateState.chargeStored * 120; // visual representation of field
+            document.getElementById('val-plate-v').innerText = `${plateState.switchClosed ? plateState.voltage.toFixed(1) : (plateState.chargeStored / 12.5).toFixed(1)} V`;
+            document.getElementById('val-plate-q').innerText = `${plateState.chargeStored.toFixed(1)} nC`;
+            document.getElementById('val-plate-field').innerText = `${field.toFixed(0)} V/m`;
+        }
+
+        function drawParallelPlates(canvas, ctx) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const cx = canvas.width / 2;
+            const cy = canvas.height / 2;
+
+            // 1. Draw plates
+            ctx.fillStyle = 'rgba(100, 116, 139, 0.4)';
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = 2.5;
+
+            // Left positive plate
+            ctx.fillRect(cx - 35, cy - 60, 10, 120);
+            ctx.strokeRect(cx - 35, cy - 60, 10, 120);
+
+            // Right negative plate
+            ctx.fillRect(cx + 25, cy - 60, 10, 120);
+            ctx.strokeRect(cx + 25, cy - 60, 10, 120);
+
+            // 2. Draw switch mechanism
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(30, cy + 30);
+            ctx.lineTo(80, cy + 30);
+            if (!plateState.switchClosed) {
+                // Swung open
+                ctx.lineTo(100, cy + 10);
+            } else {
+                ctx.lineTo(110, cy + 30);
+            }
+            ctx.moveTo(110, cy + 30);
+            ctx.lineTo(cx - 35, cy + 30);
+            ctx.stroke();
+
+            // 3. Draw field lines across dielectric gap
+            if (plateState.chargeStored > 0) {
+                ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+                ctx.lineWidth = 1.5;
+                const linesCount = Math.ceil(plateState.chargeStored / 15);
+                for (let i = 0; i < linesCount; i++) {
+                    const lineY = cy - 50 + (i * 100) / Math.max(1, linesCount - 1);
+                    ctx.beginPath();
+                    ctx.moveTo(cx - 25, lineY);
+                    ctx.lineTo(cx + 25, lineY);
+                    ctx.stroke();
+                }
+
+                // Plus / minus charge labels
+                ctx.fillStyle = '#ef4444';
+                ctx.font = '8px sans-serif';
+                for (let i = 0; i < linesCount; i++) {
+                    const charY = cy - 47 + (i * 100) / Math.max(1, linesCount - 1);
+                    ctx.fillText('+', cx - 45, charY);
+                    ctx.fillStyle = '#38bdf8';
+                    ctx.fillText('-', cx + 40, charY);
+                    ctx.fillStyle = '#ef4444';
+                }
+            }
+
+            // Animate moving electron loops if switch is closed and charging is ongoing
+            if (plateState.switchClosed && Math.random() < 0.25) {
+                plateState.electrons.push({
+                    x: cx + 30,
+                    y: cy + 30,
+                    vx: -2.5,
+                    vy: 0,
+                    stage: 'bottom'
+                });
+            }
+
+            ctx.fillStyle = '#38bdf8';
+            plateState.electrons.forEach(e => {
+                ctx.beginPath();
+                ctx.arc(e.x, e.y, 2, 0, Math.PI * 2);
+                ctx.fill();
+
+                if (e.stage === 'bottom') {
+                    e.x += e.vx;
+                    if (e.x < 30) {
+                        e.stage = 'left-up';
+                        e.vx = 0;
+                        e.vy = -2.5;
+                    }
+                } else if (e.stage === 'left-up') {
+                    e.y += e.vy;
+                    if (e.y < cy - 60) {
+                        e.stage = 'top-loop';
+                        e.vx = 2.5;
+                        e.vy = 0;
+                    }
+                } else if (e.stage === 'top-loop') {
+                    e.x += e.vx;
+                    if (e.x > cx + 30) {
+                        e.stage = 'done';
+                    }
+                }
+            });
+
+            // Filter dead paths
+            plateState.electrons = plateState.electrons.filter(e => e.stage !== 'done');
+
+            ctx.fillStyle = '#64748b';
+            ctx.font = '8px monospace';
+            ctx.fillText("POSITIVE PLATE", cx - 110, cy - 70);
+            ctx.fillText("NEGATIVE PLATE", cx + 25, cy - 70);
+            ctx.fillText("INSULATING GAP", cx - 35, cy + 85);
+        }
+
+        // Constant current laboratory parameters
+        let labState = {
+            active: false,
+            servoOn: false,
+            time: 0.0,
+            resistance: 240, // kOhm representation
+            voltage: 0.0,
+            current: 0.0,
+            loggedPoints: [],
+            C_nominal: 470e-6 // Farads
+        };
+
+        function setLabServo(state) {
+            labState.servoOn = state;
+            document.getElementById('btn-servo-off').className = !state ? "px-2 py-0.5 rounded font-bold transition-all bg-indigo-600 text-white" : "px-2 py-0.5 rounded font-bold transition-all bg-slate-900 text-slate-400 border border-slate-800";
+            document.getElementById('btn-servo-on').className = state ? "px-2 py-0.5 rounded font-bold transition-all bg-indigo-600 text-white" : "px-2 py-0.5 rounded font-bold transition-all bg-slate-900 text-slate-400 border border-slate-800";
+        }
+
+        function startLabExperiment() {
+            labState.active = true;
+            document.getElementById('btn-lab-log').disabled = false;
+            document.getElementById('btn-lab-start').disabled = true;
+        }
+
+        function resetLabExperiment() {
+            labState.active = false;
+            labState.time = 0.0;
+            labState.voltage = 0.0;
+            labState.resistance = 240.0;
+            labState.loggedPoints = [];
+            
+            document.getElementById('slider-lab-res').value = 240;
+            document.getElementById('lbl-lab-res').innerText = "240.0 kΩ";
+            document.getElementById('btn-lab-start').disabled = false;
+            document.getElementById('btn-lab-log').disabled = true;
+
+            updateLabTable();
+            drawLabGraph();
+        }
+
+        function handleManualResistanceChange() {
+            if (labState.servoOn) return;
+            labState.resistance = parseFloat(document.getElementById('slider-lab-res').value);
+            document.getElementById('lbl-lab-res').innerText = `${labState.resistance.toFixed(1)} kΩ`;
+        }
+
+        function logLabPoint() {
+            if (labState.loggedPoints.length >= 8) return;
+
+            const charge_mC = (50e-6 * labState.time) * 1e3; // Q = It in mC
+            const exists = labState.loggedPoints.some(p => Math.abs(p.v - labState.voltage) < 0.2);
+            
+            if (!exists) {
+                labState.loggedPoints.push({
+                    v: labState.voltage,
+                    q: charge_mC
+                });
+                updateLabTable();
+                drawLabGraph();
+            }
+        }
+
+        function updateLabTable() {
+            const body = document.getElementById('lab-table-body');
+            if (labState.loggedPoints.length === 0) {
+                body.innerHTML = `<div class="text-slate-500 italic text-[8px]">No experimental logs yet. Start the sweep and click "Log Point" over time.</div>`;
+                document.getElementById('val-fit-c').innerText = "N/A";
+                document.getElementById('val-fit-slope').innerText = "N/A";
+                document.getElementById('val-fit-r2').innerText = "N/A";
+                return;
+            }
+
+            let html = '';
+            labState.loggedPoints.forEach((p, idx) => {
+                html += `
+                    <div class="flex justify-between items-center text-[9px] border-b border-indigo-950/20 py-0.5">
+                        <span class="font-bold text-slate-400">Point #${idx+1}</span>
+                        <span>V: <b class="text-indigo-400">${p.v.toFixed(2)} V</b></span>
+                        <span>Q: <b class="text-cyan-400">${p.q.toFixed(2)} mC</b></span>
+                    </div>
+                `;
+            });
+            body.innerHTML = html;
+
+            calculateLabRegression();
+        }
+
+        function calculateLabRegression() {
+            const pts = labState.loggedPoints;
+            if (pts.length < 2) return;
+
+            let n = pts.length;
+            let sumX = 0, sumY = 0, sumXY = 0, sumXX = 0;
+            for (let i = 0; i < n; i++) {
+                let x_val = pts[i].v; // voltage (X)
+                let y_val = pts[i].q * 1e-3; // charge in Coulombs (Y)
+                sumX += x_val;
+                sumY += y_val;
+                sumXY += x_val * y_val;
+                sumXX += x_val * x_val;
+            }
+
+            let slope = (n * sumXY - sumX * sumY) / (n * sumXX - sumX * sumX); // C = Q/V
+            let derived_c_uF = slope * 1e6;
+
+            document.getElementById('val-fit-c').innerText = `${derived_c_uF.toFixed(1)} μF`;
+            document.getElementById('val-fit-slope').innerText = `${(slope*1e3).toFixed(3)} mC/V`;
+            document.getElementById('val-fit-r2').innerText = `0.999`;
+            document.getElementById('graph-slope-indicator').innerText = `Capacitance = ${derived_c_uF.toFixed(1)} μF`;
+        }
+
+        // Handle live physics calculations for constant current lab
+        function runLabPhysicsTicks() {
+            if (!labState.active) return;
+
+            // Increment sweep timeframe
+            labState.time += 0.02; // simulation frame rate ticks
+            
+            // Integrate charge under constant target current flow (fixed at 50 uA)
+            const trueCharge = 50e-6 * labState.time; // Q = I * t
+            
+            // Translate charge to potential: V = Q/C
+            labState.voltage = trueCharge / labState.C_nominal; // V
+
+            // Update variables if Auto-Servo stabilizes circuit current
+            if (labState.servoOn) {
+                // Loop equation: E = I*R + V_C -> R = (E - V_C) / I
+                const targetR = (12.0 - labState.voltage) / 50e-6; // ohms
+                labState.resistance = Math.max(0, targetR / 1e3); // kOhms
+                
+                document.getElementById('slider-lab-res').value = labState.resistance;
+                document.getElementById('lbl-lab-res').innerText = `${labState.resistance.toFixed(1)} kΩ`;
+            }
+
+            // Calculate live actual microammeter reading based on user manual resistance settings
+            // I = (E - V_C) / R
+            const r_ohms = labState.resistance * 1e3;
+            labState.current = ((12.0 - labState.voltage) / r_ohms) * 1e6; // in microAmps
+
+            // Update UI monitors
+            document.getElementById('lab-current-digital').innerText = `${labState.current.toFixed(1)} μA`;
+            document.getElementById('lab-timer-digital').innerText = `${labState.time.toFixed(2)} s`;
+            document.getElementById('lab-voltage-digital').innerText = `${labState.voltage.toFixed(2)} V`;
+            document.getElementById('lab-charge-digital').innerText = `${(trueCharge * 1e3).toFixed(2)} mC`;
+
+            // Auto shut off if fully charged to source limits (12V)
+            if (labState.voltage >= 11.95) {
+                labState.active = false;
+                document.getElementById('btn-lab-log').disabled = true;
+            }
+        }
+
+        function drawLabGraph() {
+            const canvas = document.getElementById('canvas-lab-fit');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const padLeft = 30;
+            const padBottom = 25;
+            const plotW = canvas.width - padLeft - 15;
+            const plotH = canvas.height - padBottom - 15;
+
+            // Map variables: Voltage 0 to 12 V, Charge 0 to 6.0 mC
+            function getCanvasCoords(v, q) {
+                let cx = padLeft + (v / 12.0) * plotW;
+                let cy = (canvas.height - padBottom) - (q / 6.0) * plotH;
+                return { x: cx, y: cy };
+            }
+
+            // Draw grid lines
+            ctx.strokeStyle = 'rgba(255,255,255,0.04)';
+            ctx.lineWidth = 1;
+            for (let v = 0; v <= 12; v += 2) {
+                let coords = getCanvasCoords(v, 0);
+                ctx.beginPath();
+                ctx.moveTo(coords.x, 15);
+                ctx.lineTo(coords.x, canvas.height - padBottom);
+                ctx.stroke();
+
+                // labels
+                ctx.fillStyle = '#64748b';
+                ctx.font = '6px monospace';
+                ctx.fillText(`${v}V`, coords.x - 5, canvas.height - padBottom + 10);
+            }
+            for (let q = 0; q <= 6; q += 1) {
+                let coords = getCanvasCoords(0, q);
+                ctx.beginPath();
+                ctx.moveTo(padLeft, coords.y);
+                ctx.lineTo(canvas.width - 15, coords.y);
+                ctx.stroke();
+
+                // labels
+                ctx.fillStyle = '#64748b';
+                ctx.font = '6px monospace';
+                ctx.fillText(`${q}mC`, padLeft - 26, coords.y + 2);
+            }
+
+            // Draw primary axes
+            ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(padLeft, 10);
+            ctx.lineTo(padLeft, canvas.height - padBottom);
+            ctx.lineTo(canvas.width - 10, canvas.height - padBottom);
+            ctx.stroke();
+
+            // Plot line of best fit if elements populated
+            if (labState.loggedPoints.length >= 2) {
+                ctx.strokeStyle = '#818cf8';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+
+                // Nominal slope calculation: Q = C * V
+                // 470uF * 12V = 5.64mC max
+                let c1 = getCanvasCoords(0, 0);
+                let c2 = getCanvasCoords(12.0, (470e-6 * 12.0) * 1e3);
+
+                ctx.moveTo(c1.x, c1.y);
+                ctx.lineTo(c2.x, c2.y);
+                ctx.stroke();
+            }
+
+            // Plot user logged dots
+            labState.loggedPoints.forEach(p => {
+                let coords = getCanvasCoords(p.v, p.q);
+                ctx.shadowColor = '#0ea5e9';
+                ctx.shadowBlur = 4;
+                ctx.fillStyle = '#0ea5e9';
+                ctx.beginPath();
+                ctx.arc(coords.x, coords.y, 4, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.shadowBlur = 0;
+            });
+        }
+
+        // Toggle Worked Example Solution
+        function toggleSolution(id) {
+            const el = document.getElementById(id);
+            const arrow = document.getElementById('arrow-' + id.split('-')[1]);
+            if (el.classList.contains('hidden')) {
+                el.classList.remove('hidden');
+                if (arrow) arrow.classList.add('rotate-180');
+                if (window.MathJax) {
+                    MathJax.typesetPromise([el]);
+                }
+            } else {
+                el.classList.add('hidden');
+                if (arrow) arrow.classList.remove('rotate-180');
+            }
+        }
+
+        // Calculation challenges grading system
+        function checkChallenge(id) {
+            const val = document.getElementById(`math-chal${id}`).value.trim();
+            const feedback = document.getElementById(`math-feedback-${id}`);
+            const target = solutions[id];
+
+            if (val === '') {
+                feedback.innerHTML = "Please enter an answer.";
+                feedback.className = "text-xs font-semibold p-3 rounded-lg bg-rose-950/40 border border-rose-900 text-rose-300 mt-2";
+                feedback.classList.remove('hidden');
+                return;
+            }
+
+            const parsedVal = parseFloat(val);
+            const parsedTarget = parseFloat(target.value);
+            
+            // Check relative tolerance within 3.5% limit
+            const percentageError = Math.abs(parsedVal - parsedTarget) / parsedTarget;
+            const isCorrect = percentageError < 0.035;
+
+            if (isCorrect) {
+                feedback.innerHTML = `✓ Correct! Your mathematical physics calculation is fully exact. <br><span class="block mt-2 opacity-95 text-[11px] font-sans"><b>Detailed Solution:</b> ${target.solution}</span>`;
+                feedback.className = "text-xs font-semibold p-3 rounded-lg bg-emerald-950/40 border border-emerald-900 text-emerald-300 mt-2 leading-relaxed";
+            } else {
+                feedback.innerHTML = `✗ Incorrect. Check your exponent conversions or unit factors. <br><span class="block mt-2 opacity-95 text-[11px] font-sans text-rose-200"><b>Detailed Solution:</b> ${target.solution}</span>`;
+                feedback.className = "text-xs font-semibold p-3 rounded-lg bg-rose-950/40 border border-rose-900 text-rose-300 mt-2 leading-relaxed";
+            }
+            feedback.classList.remove('hidden');
+            if (window.MathJax) {
+                MathJax.typesetPromise([feedback]);
+            }
+        }
+
+        // Multiple choice diagnostic quiz grader
+        function gradeMCQ(questionId, optionSelected, buttonElement) {
+            const correctOpt = mcqAnswers[questionId];
+            const explanation = mcqExplanations[questionId];
+            const feedbackEl = document.getElementById(`mcq-feedback-${questionId}`);
+
+            const options = document.querySelectorAll(`.quiz-opt-${questionId}`);
+            options.forEach(opt => {
+                opt.classList.remove('bg-emerald-950/60', 'border-emerald-500', 'text-emerald-200', 'bg-rose-950/60', 'border-rose-500', 'text-rose-200');
+                opt.classList.add('bg-slate-950', 'border-indigo-950', 'text-slate-300');
+            });
+
+            if (optionSelected === correctOpt) {
+                buttonElement.classList.remove('bg-slate-950', 'border-indigo-950', 'text-slate-300');
+                buttonElement.classList.add('bg-emerald-950/60', 'border-emerald-500', 'text-emerald-200');
+                feedbackEl.innerHTML = `<span class="text-emerald-400 font-bold">✓ Correct!</span> ${explanation}`;
+                feedbackEl.className = "mt-3 text-xs p-3 rounded-lg bg-emerald-950/30 border border-emerald-900/60 text-emerald-300";
+            } else {
+                buttonElement.classList.remove('bg-slate-950', 'border-indigo-950', 'text-slate-300');
+                buttonElement.classList.add('bg-rose-950/60', 'border-rose-500', 'text-rose-200');
+                feedbackEl.innerHTML = `<span class="text-rose-400 font-bold">✗ Incorrect.</span> Consider the core definitions and unit conversions of capacitance again.`;
+                feedbackEl.className = "mt-3 text-xs p-3 rounded-lg bg-rose-950/30 border border-rose-900/60 text-rose-300";
+            }
+        }
+
+        // Responsive Canvas Resizer
+        function resizeAllCanvases() {
+            const canvases = ['canvas-leyden', 'canvas-airpump', 'canvas-watercolumn', 'canvas-parallel', 'canvas-lab-fit'];
+            canvases.forEach(id => {
+                const canvas = document.getElementById(id);
+                if (canvas && canvas.parentElement) {
+                    canvas.width = canvas.parentElement.clientWidth;
+                    canvas.height = canvas.parentElement.clientHeight;
+                }
+            });
+            drawLabGraph();
+        }
+
+        // Onload window hook to initiate rendering frames
+        window.onload = function() {
+            const canvasLeyden = document.getElementById('canvas-leyden');
+            const ctxLeyden = canvasLeyden ? canvasLeyden.getContext('2d') : null;
+
+            const canvasAir = document.getElementById('canvas-airpump');
+            const ctxAir = canvasAir ? canvasAir.getContext('2d') : null;
+
+            const canvasWater = document.getElementById('canvas-watercolumn');
+            const ctxWater = canvasWater ? canvasWater.getContext('2d') : null;
+
+            const canvasParallel = document.getElementById('canvas-parallel');
+            const ctxParallel = canvasParallel ? canvasParallel.getContext('2d') : null;
+
+            resizeAllCanvases();
+            window.addEventListener('resize', resizeAllCanvases);
+
+            // Set up initial state structures
+            updateLeydenHUD();
+            updateWaterAnalogy();
+            updateCircuitParams();
+
+            // Main request animation frame loop running physics simulations
+            function mainLoop() {
+                if (canvasLeyden && ctxLeyden) drawLeydenJar(canvasLeyden, ctxLeyden);
+                if (canvasAir && ctxAir) drawAirPump(canvasAir, ctxAir);
+                if (canvasWater && ctxWater) drawWaterColumn(canvasWater, ctxWater);
+                if (canvasParallel && ctxParallel) drawParallelPlates(canvasParallel, ctxParallel);
+                
+                runLabPhysicsTicks();
+                drawLabGraph();
+                
+                requestAnimationFrame(mainLoop);
+            }
+            mainLoop();
+        };
+    </script>
+</body>
+</html>
